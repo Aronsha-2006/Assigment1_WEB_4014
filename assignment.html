@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Travel Bucket List - Dream Destinations</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            margin-top: 20px;
+            margin-bottom: 20px;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 0;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            color: white;
+            border-radius: 15px;
+            margin-bottom: 40px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        section {
+            margin-bottom: 40px;
+            padding: 30px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        h2 {
+            color: #4a90e2;
+            border-bottom: 3px solid #4ecdc4;
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+            font-size: 2em;
+        }
+
+        .destinations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 25px;
+        }
+
+        .destination-card {
+            background: linear-gradient(145deg, #f8f9fa, #e9ecef);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .destination-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .destination-card h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+
+        ol {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            font-size: 1.1em;
+        }
+
+        ol li {
+            margin-bottom: 10px;
+            padding: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+        }
+
+        ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        ul li {
+            background: #e8f4fd;
+            margin: 8px 0;
+            padding: 12px;
+            border-left: 4px solid #4ecdc4;
+            border-radius: 5px;
+            transition: background 0.3s ease;
+        }
+
+        ul li:hover {
+            background: #d1ecf1;
+        }
+
+        ul li:before {
+            content: "✈️ ";
+            margin-right: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        th {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: bold;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            transition: background 0.3s ease;
+        }
+
+        tr:hover {
+            background: #f8f9fa;
+        }
+
+        .images-section {
+            text-align: center;
+        }
+
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .image-container {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            transition: transform 0.3s ease;
+        }
+
+        .image-container:hover {
+            transform: scale(1.05);
+        }
+
+        .travel-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 15px;
+        }
+
+        .image-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .form-section {
+            background: linear-gradient(135deg, #ff9a9e, #fecfef);
+            border-radius: 15px;
+            padding: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        select, input[type="date"], input[type="range"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+
+        select:focus, input[type="date"]:focus {
+            border-color: #4ecdc4;
+            outline: none;
+        }
+
+        input[type="range"] {
+            height: 8px;
+            background: #ddd;
+            appearance: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            background: #4ecdc4;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .budget-display {
+            text-align: center;
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-top: 10px;
+        }
+
+        .drop-zone {
+            border: 3px dashed #4ecdc4;
+            padding: 40px;
+            text-align: center;
+            border-radius: 15px;
+            background: #f8f9fa;
+            margin: 25px 0;
+            transition: all 0.3s ease;
+            min-height: 150px;
+        }
+
+        .drop-zone.highlight {
+            border-color: #ff6b6b;
+            background: #fff5f5;
+        }
+
+        .dropped-item {
+            background: #e8f4fd;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .dropped-item img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-right: 15px;
+        }
+
+        .draggable {
+            cursor: grab;
+            transition: transform 0.2s;
+        }
+
+        .draggable:active {
+            cursor: grabbing;
+        }
+
+        .draggable.dragging {
+            opacity: 0.5;
+            transform: scale(0.95);
+        }
+
+        .media-section {
+            background: linear-gradient(135deg, #a8edea, #fed6e3);
+            border-radius: 15px;
+            padding: 30px;
+        }
+
+        audio, video {
+            width: 100%;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 15px;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 15px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(45deg, #2c3e50, #3498db);
+            color: white;
+            border-radius: 15px;
+            margin-top: 40px;
+        }
+
+        footer p {
+            font-size: 1.1em;
+        }
+
+        .rating {
+            color: #ffd700;
+            font-size: 1.2em;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+                padding: 15px;
+            }
+            
+            header h1 {
+                font-size: 2em;
+            }
+            
+            .destinations-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .image-gallery {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌍 My Travel Bucket List</h1>
+            <p>Exploring the world, one dream destination at a time</p>
+        </header>
+
+        <section class="destinations-section">
+            <h2>🏆 Top 5 Dream Destinations</h2>
+            <ol>
+                <li>Santorini, Greece - Island paradise with stunning sunsets</li>
+                <li>Kyoto, Japan - Ancient temples and cherry blossoms</li>
+                <li>Machu Picchu, Peru - Mystical Incan ruins in the clouds</li>
+                <li>Norwegian Fjords, Norway - Dramatic landscapes and Northern Lights</li>
+                <li>Bora Bora, French Polynesia - Crystal clear waters and overwater bungalows</li>
+            </ol>
+
+            <div class="destinations-grid">
+                <div class="destination-card draggable" draggable="true" data-destination="santorini">
+                    <h3>🏛️ Santorini, Greece</h3>
+                    <ul>
+                        <li>Watch the sunset from Oia village</li>
+                        <li>Explore the volcanic beaches</li>
+                        <li>Visit traditional wineries</li>
+                        <li>Take a boat tour around the caldera</li>
+                        <li>Photography session in the blue-domed churches</li>
+                    </ul>
+                </div>
+
+                <div class="destination-card draggable" draggable="true" data-destination="kyoto">
+                    <h3>🌸 Kyoto, Japan</h3>
+                    <ul>
+                        <li>Visit the famous Fushimi Inari shrine</li>
+                        <li>Experience a traditional tea ceremony</li>
+                        <li>Walk through the Bamboo Grove in Arashiyama</li>
+                        <li>Stay in a traditional ryokan</li>
+                        <li>See cherry blossoms in Maruyama Park</li>
+                    </ul>
+                </div>
+
+                <div class="destination-card draggable" draggable="true" data-destination="machu-picchu">
+                    <h3>🏔️ Machu Picchu, Peru</h3>
+                    <ul>
+                        <li>Hike the classic Inca Trail</li>
+                        <li>Watch sunrise over the ancient ruins</li>
+                        <li>Explore the Sacred Valley</li>
+                        <li>Visit local Quechua communities</li>
+                        <li>Climb Huayna Picchu for panoramic views</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="comparison-section">
+            <h2>📊 Destination Comparison</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Place</th>
+                        <th>Best Time to Visit</th>
+                        <th>Budget (USD)</th>
+                        <th>Rating</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Santorini, Greece</strong></td>
+                        <td>April - October</td>
+                        <td>$2,500 - $4,000</td>
+                        <td><span class="rating">⭐⭐⭐⭐⭐</span> (5/5)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Kyoto, Japan</strong></td>
+                        <td>March - May, October - November</td>
+                        <td>$3,000 - $5,000</td>
+                        <td><span class="rating">⭐⭐⭐⭐⭐</span> (5/5)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Machu Picchu, Peru</strong></td>
+                        <td>May - September</td>
+                        <td>$2,000 - $3,500</td>
+                        <td><span class="rating">⭐⭐⭐⭐⭐</span> (5/5)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Norwegian Fjords</strong></td>
+                        <td>June - August</td>
+                        <td>$4,000 - $6,000</td>
+                        <td><span class="rating">⭐⭐⭐⭐⭐</span> (5/5)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="images-section">
+            <h2>📸 Dream Destination Gallery</h2>
+            <div class="image-gallery">
+                <div class="image-container draggable" draggable="true">
+                    <img src="https://images.unsplash.com/photo-1613395877344-13d4a8e0d49e?w=400&h=250&fit=crop" 
+                         alt="Beautiful sunset view of Santorini with white buildings and blue domes" 
+                         class="travel-image">
+                    <div class="image-caption">Santorini Sunset Paradise</div>
+                </div>
+                <div class="image-container draggable" draggable="true">
+                    <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=400&h=250&fit=crop" 
+                         alt="Traditional Japanese temple in Kyoto surrounded by cherry blossoms" 
+                         class="travel-image">
+                    <div class="image-caption">Kyoto Temple Beauty</div>
+                </div>
+                <div class="image-container draggable" draggable="true">
+                    <img src="https://images.unsplash.com/photo-1587595431973-160d0d94add1?w=400&h=250&fit=crop" 
+                         alt="Ancient Machu Picchu ruins with dramatic mountain backdrop in Peru" 
+                         class="travel-image">
+                    <div class="image-caption">Mystical Machu Picchu</div>
+                </div>
+                <div class="image-container draggable" draggable="true">
+                    <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=400&h=250&fit=crop" 
+                         alt="Dramatic Norwegian fjord landscape with steep cliffs and deep blue water" 
+                         class="travel-image">
+                    <div class="image-caption">Norwegian Fjords Majesty</div>
+                </div>
+            </div>
+
+            <div class="drop-zone" id="favoritesDropZone">
+                <h3>🌟 My Personal Favorites</h3>
+                <p>Drag your favorite destinations here to create your personalized collection</p>
+                <div id="droppedItems"></div>
+            </div>
+        </section>
+
+        <section class="form-section">
+            <h2>🗓️ Plan Your Trip</h2>
+            <form>
+                <div class="form-group">
+                    <label for="season">Preferred Travel Season:</label>
+                    <select id="season" name="season">
+                        <option value="">Select your preferred season</option>
+                        <option value="spring">Spring (March - May) 🌸</option>
+                        <option value="summer">Summer (June - August) ☀️</option>
+                        <option value="autumn">Autumn (September - November) 🍂</option>
+                        <option value="winter">Winter (December - February) ❄️</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="tripDate">Planned Trip Date:</label>
+                    <input type="date" id="tripDate" name="tripDate" min="2025-01-01" max="2030-12-31">
+                </div>
+
+                <div class="form-group">
+                    <label for="budget">Budget Preference (USD):</label>
+                    <input type="range" id="budget" name="budget" min="1000" max="10000" value="3000" step="500">
+                    <div class="budget-display">
+                        💰 Current Budget: $<span id="budgetValue">3000</span>
+                    </div>
+                </div>
+            </form>
+        </section>
+
+        <section class="media-section">
+            <h2>🎵 Travel Experience Media</h2>
+            <div>
+                <h3>🎶 Ambient Travel Music</h3>
+                <audio controls loop>
+                    <source src="https://www.soundjay.com/misc/sounds/magic-chime-02.wav" type="audio/wav">
+                    Your browser does not support the audio element.
+                </audio>
+                <p><em>Relaxing ambient music to inspire your travel dreams</em></p>
+            </div>
+
+            <div>
+                <h3>🎬 Travel Inspiration Video</h3>
+                <div class="video-container">
+                    <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" 
+                            title="Travel Inspiration Video" 
+                            frameborder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                            allowfullscreen>
+                    </iframe>
+                </div>
+                <p><em>Get inspired by breathtaking travel destinations from around the world</em></p>
+            </div>
+        </section>
+
+        <footer>
+            <p>✈️ Happy Travels! May your journeys be filled with wonder and adventure 🌟</p>
+            <p><em>"The world is a book, and those who do not travel read only one page." - Saint Augustine</em></p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const draggables = document.querySelectorAll('.draggable');
+            const dropZone = document.getElementById('favoritesDropZone');
+            const droppedItemsContainer = document.getElementById('droppedItems');
+            const budgetSlider = document.getElementById('budget');
+            const budgetValue = document.getElementById('budgetValue');
+
+            budgetSlider.addEventListener('input', function() {
+                budgetValue.textContent = this.value;
+            });
+
+            draggables.forEach(draggable => {
+                draggable.addEventListener('dragstart', function(e) {
+                    this.classList.add('dragging');
+                    e.dataTransfer.setData('text/html', this.outerHTML);
+                    e.dataTransfer.setData('text/plain', this.dataset.destination || this.querySelector('img').alt);
+                });
+
+                draggable.addEventListener('dragend', function() {
+                    this.classList.remove('dragging');
+                });
+            });
+
+            dropZone.addEventListener('dragover', function(e) {
+                e.preventDefault();
+            });
+
+            dropZone.addEventListener('dragenter', function(e) {
+                e.preventDefault();
+                this.classList.add('highlight');
+            });
+
+            dropZone.addEventListener('dragleave', function() {
+                this.classList.remove('highlight');
+            });
+
+            dropZone.addEventListener('drop', function(e) {
+                e.preventDefault();
+                this.classList.remove('highlight');
+                
+                const htmlData = e.dataTransfer.getData('text/html');
+                const textData = e.dataTransfer.getData('text/plain');
+                
+                if (htmlData) {
+                    const parser = new DOMParser();
+                    const htmlDoc = parser.parseFromString(htmlData, 'text/html');
+                    const draggedElement = htmlDoc.body.firstChild;
+                    
+                    const favoriteItem = document.createElement('div');
+                    favoriteItem.className = 'dropped-item';
+                    
+                    if (draggedElement.classList.contains('image-container')) {
+                        const img = draggedElement.querySelector('img').cloneNode();
+                        img.style.width = '60px';
+                        img.style.height = '60px';
+                        favoriteItem.appendChild(img);
+                        favoriteItem.innerHTML += `<div>${textData}</div>`;
+                    } else {
+                        favoriteItem.innerHTML = `
+                            <div style="font-weight:bold;">${draggedElement.querySelector('h3').textContent}</div>
+                            <div style="font-size:0.9em;margin-top:5px;">Drag again to reorder</div>
+                        `;
+                    }
+                    
+                    droppedItemsContainer.appendChild(favoriteItem);
+                    
+                    favoriteItem.draggable = true;
+                    favoriteItem.addEventListener('dragstart', function(e) {
+                        this.classList.add('dragging');
+                        e.dataTransfer.setData('text/html', this.outerHTML);
+                    });
+                    favoriteItem.addEventListener('dragend', function() {
+                        this.classList.remove('dragging');
+                    });
+                }
+            });
+
+            droppedItemsContainer.addEventListener('dragover', function(e) {
+                e.preventDefault();
+                const afterElement = getDragAfterElement(droppedItemsContainer, e.clientY);
+                const draggable = document.querySelector('.dragging');
+                if (afterElement == null) {
+                    droppedItemsContainer.appendChild(draggable);
+                } else {
+                    droppedItemsContainer.insertBefore(draggable, afterElement);
+                }
+            });
+
+            function getDragAfterElement(container, y) {
+                const draggableElements = [...container.querySelectorAll('.dropped-item:not(.dragging)')];
+                
+                return draggableElements.reduce((closest, child) => {
+                    const box = child.getBoundingClientRect();
+                    const offset = y - box.top - box.height / 2;
+                    if (offset < 0 && offset > closest.offset) {
+                        return { offset: offset, element: child };
+                    } else {
+                        return closest;
+                    }
+                }, { offset: Number.NEGATIVE_INFINITY }).element;
+            }
+        });
+    </script>
+</body>
+</html>
